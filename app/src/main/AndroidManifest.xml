@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".SkillSwapsApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -23,6 +24,10 @@
 
         <activity android:name=".screens.register.RegisterActivity" />
         <activity android:name=".screens.home.HomeActivity" />
+        <activity android:name=".screens.profile.ProfileDetailActivity" />
+
+        <activity android:name=".screens.profile.edit.EditProfileActivity" />
+        <activity android:name=".screens.chat.ChatActivity" />
 
     </application>
 

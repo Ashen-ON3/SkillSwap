@@ -7,6 +7,6 @@ interface RegisterContract {
     }
 
     interface Presenter {
-        fun onRegisterClicked(name: String, password: String)
+        fun onRegisterClicked(username: String, password: String, confirmPassword: String)
     }
 }

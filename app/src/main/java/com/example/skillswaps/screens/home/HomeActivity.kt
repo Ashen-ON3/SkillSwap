@@ -2,15 +2,24 @@ package com.example.skillswaps.screens.home
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.skillswaps.R
+import com.example.skillswaps.data.models.UserInfo
 import com.example.skillswaps.screens.login.LoginActivity
+import com.example.skillswaps.screens.home.profilemenu.ProfileMenuBottomSheet
+import com.example.skillswaps.screens.profile.ProfileDetailActivity
+import com.example.skillswaps.data.repositories.UserRepository
 
 class HomeActivity : AppCompatActivity(), HomeContract.View {
 
     private lateinit var presenter: HomePresenter
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var textWelcome: TextView
+    private lateinit var iconProfileMenu: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,21 +27,55 @@ class HomeActivity : AppCompatActivity(), HomeContract.View {
 
         presenter = HomePresenter(this)
 
-        val textviewWelcome = findViewById<TextView>(R.id.textviewWelcome)
-        val buttonLogout = findViewById<Button>(R.id.buttonLogout)
+        recyclerView = findViewById(R.id.recyclerViewUsers)
+        textWelcome = findViewById(R.id.textWelcome)
+        iconProfileMenu = findViewById(R.id.iconProfileMenu) // Updated ID!
 
-        // Grab the username passed from the Login Screen
-        val username = intent.getStringExtra("username")
-        textviewWelcome.text = "Welcome $username!"
+        recyclerView.layoutManager = LinearLayoutManager(this)
 
-        buttonLogout.setOnClickListener {
-            presenter.onLogoutButtonClicked()
+        val username = intent.getStringExtra("username") ?: "User"
+        textWelcome.text = "Welcome, $username 👋"
+
+        // Trigger the sleek BottomSheet when the profile icon is clicked
+        iconProfileMenu.setOnClickListener {
+            val bottomSheet = ProfileMenuBottomSheet.newInstance(username)
+            bottomSheet.show(supportFragmentManager, "ProfileMenuBottomSheet")
         }
+
+        presenter.loadDiscoveryUsers()
     }
 
-    override fun navigateToLoginScreen() {
+    fun triggerLogout() {
+        presenter.onLogoutClicked()
+    }
+
+    fun navigateToMyProfile() {
+        val intent = Intent(this, ProfileDetailActivity::class.java)
+        val currentUsername = UserRepository.getLoggedInUser() ?: intent.getStringExtra("username") ?: ""
+        intent.putExtra("username", currentUsername)
+        startActivity(intent)
+    }
+
+    override fun showUsers(users: List<UserInfo>) {
+        val adapter = com.example.skillswaps.screens.home.adapter.UserAdapter(users) { user ->
+            presenter.onUserClicked(user.username)
+        }
+        recyclerView.adapter = adapter
+    }
+
+    override fun showError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    override fun navigateToProfile(username: String) {
+        val intent = Intent(this, ProfileDetailActivity::class.java)
+        intent.putExtra("username", username)
+        startActivity(intent)
+    }
+
+    override fun navigateToLogin() {
         val intent = Intent(this, LoginActivity::class.java)
         startActivity(intent)
-        finish() // Ensure the user can't press back to return to the home screen after logging out
+        finish()
     }
 }

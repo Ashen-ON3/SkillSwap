@@ -1,16 +1,25 @@
 package com.example.skillswaps.screens.home
 
-class HomePresenter(private val view: HomeContract.View): HomeContract.Presenter {
-    override fun onLogoutButtonClicked() {
-        // Reset state logic here when DB is implemented
-        view.navigateToLoginScreen()
+import com.example.skillswaps.data.repositories.UserRepository
+
+class HomePresenter(private val view: HomeContract.View) : HomeContract.Presenter {
+
+    override fun loadDiscoveryUsers() {
+        val currentUser = UserRepository.getLoggedInUser() ?: ""
+        val users = UserRepository.getDiscoveryUsers(currentUser)
+        if (users.isEmpty()) {
+            view.showError("No users found.")
+        } else {
+            view.showUsers(users)
+        }
     }
 
-    override fun startTimer() {
-        // TODO: initiates logic for timer
+    override fun onUserClicked(username: String) {
+        view.navigateToProfile(username)
     }
 
-    override fun endTimer() {
-        // TODO: stops timer, prompts for editing entry, and saves time entry
+    override fun onLogoutClicked() {
+        UserRepository.logoutUser()
+        view.navigateToLogin()
     }
 }

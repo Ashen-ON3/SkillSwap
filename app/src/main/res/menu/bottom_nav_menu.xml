@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_discovery"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Discovery" />
+    <item
+        android:id="@+id/nav_skillmates"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="SkillMates" />
+    <item
+        android:id="@+id/nav_create_session"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="Create Session " />
+    <item
+        android:id="@+id/nav_messages"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="Messages" />
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@android:drawable/ic_menu_gallery"
+        android:title="Dashboard" />
+</menu>

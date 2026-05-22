@@ -21,13 +21,13 @@ class LoginActivity : AppCompatActivity(), LoginContract.View {
 
         presenter = LoginPresenter(this)
 
-        val loginTxt = findViewById<EditText>(R.id.loginTxt)
-        val passwordToggle = findViewById<EditText>(R.id.password_toggle)
+        val loginTxt = findViewById<EditText>(R.id.LoginUser)
+        val passwordToggle = findViewById<EditText>(R.id.LoginPass)
+        val buttonLogin = findViewById<Button>(R.id.LoginButton)
         val textSignUp = findViewById<TextView>(R.id.textSignUp)
-        val buttonLogin = findViewById<Button>(R.id.buttonLogin)
 
         textSignUp.setOnClickListener {
-            navigateToRegister()
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
 
         buttonLogin.setOnClickListener {
@@ -46,10 +46,5 @@ class LoginActivity : AppCompatActivity(), LoginContract.View {
         intent.putExtra("username", username)
         startActivity(intent)
         finish()
-    }
-
-    override fun navigateToRegister() {
-        val intent = Intent(this, RegisterActivity::class.java)
-        startActivity(intent)
     }
 }

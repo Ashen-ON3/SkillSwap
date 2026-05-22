@@ -8,9 +8,9 @@ class LoginPresenter(private val view: LoginContract.View) : LoginContract.Prese
             view.showError("Fields cannot be empty!")
             return
         }
-
         val user = UserRepository.validateUser(username, password)
         if (user != null) {
+            UserRepository.saveLoggedInUser(username)
             view.navigateToHomeScreen(username)
         } else {
             view.showError("Invalid credentials!")

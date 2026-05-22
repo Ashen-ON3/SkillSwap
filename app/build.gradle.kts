@@ -41,6 +41,16 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+
+    // Gson — for saving user data to SharedPreferences
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // ViewPager2 — for swipe navigation between fragments
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
+
+    // CardStackView — for Tinder-style swipe cards in Discovery
+    implementation("com.github.yuyakaido:CardStackView:2.3.4")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

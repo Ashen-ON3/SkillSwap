@@ -1,21 +1,26 @@
 package com.example.skillswaps.screens.register
 
-// Make sure to import your repository!
 import com.example.skillswaps.data.repositories.UserRepository
 
 class RegisterPresenter(private val view: RegisterContract.View) : RegisterContract.Presenter {
 
-    override fun onRegisterClicked(name: String, password: String) {
-        // 1. Basic validation check
-        if (name.isEmpty() || password.isEmpty()) {
+    override fun onRegisterClicked(username: String, password: String, confirmPassword: String) {
+        // 1. Basic validation check for all fields
+        if (username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
             view.showMessage("Please fill out all fields!")
             return
         }
 
-        // 2. Actually save the data to the Repository!
-        val isRegistered = UserRepository.registerUser(name, password)
+        // 2. Check if passwords match
+        if (password != confirmPassword) {
+            view.showMessage("Passwords do not match!")
+            return
+        }
 
-        // 3. Decide what to do based on the result
+        // 3. Save the data to the Repository matching username requirements
+        val isRegistered = UserRepository.registerUser(username, password)
+
+        // 4. Decide what to do based on the result
         if (isRegistered) {
             view.showMessage("Registration successful!")
             view.navigateToLogin()
